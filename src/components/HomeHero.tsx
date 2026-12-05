@@ -1,6 +1,6 @@
 import React from "react";
 import { Sparkles, ArrowLeft, Play, CheckCircle2, Zap, Terminal, Code2, Shield, Award, MapPin } from "lucide-react";
-import { coursesData, initialUser } from "../data/mockData";
+import { coursesData as courses, initialUser } from "../data/mockData";
 
 export const HomeHero: React.FC<{ setActiveTab: (tab: string) => void }> = ({ setActiveTab }) => {
   return (
