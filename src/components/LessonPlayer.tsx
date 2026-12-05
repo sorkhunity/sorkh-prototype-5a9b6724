@@ -1,22 +1,33 @@
 import React, { useState } from "react";
 import { PlayCircle, CheckCircle2, Circle, FileText, Sparkles, Send, Check } from "lucide-react";
-import { lessonsData, Lesson, Course } from "../data/mockData";
+import { lessonsData, coursesData, Lesson, Course } from "../data/mockData";
 
 interface LessonPlayerProps {
-  currentCourse: Course;
+  currentCourse?: Course;
 }
 
-export const LessonPlayer: React.FC<LessonPlayerProps> = ({ currentCourse = {} }) => {
-  const courseLessons = lessonsData.filter(l => l.courseId === currentCourse.id);
-  const [activeLessonId, setActiveLessonId] = useState(courseLessons[0]?.id || "l1");
-  const [lessons, setLessons] = useState<Lesson[]>(courseLessons);
+export const LessonPlayer: React.FC<LessonPlayerProps> = ({ currentCourse }) => {
+  const course = currentCourse || coursesData[0];
+  const courseLessons = lessonsData.filter(l => l.courseId === course.id);
+  const validLessons = courseLessons.length > 0 ? courseLessons : lessonsData;
+  const [activeLessonId, setActiveLessonId] = useState(validLessons[0]?.id || "l1");
+  const [lessons, setLessons] = useState<Lesson[]>(validLessons);
   const [userNote, setUserNote] = useState("");
   const [notesList, setNotesList] = useState<string[]>([
     "نکته: پرامپت‌ها باید همیشه نقش، زمینه و خروجی مشخص داشته باشند.",
     "تست سندباکس موفق بود."
   ]);
 
-  const activeLesson = lessons.find(l => l.id === activeLessonId) || lessons[0];
+  const activeLesson = lessons.find(l => l.id === activeLessonId) || lessons[0] || {
+    id: "l1",
+    courseId: course.id,
+    title: "درس اول",
+    duration: "۱۰ دقیقه",
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    completed: false,
+    checklist: [],
+    summary: "خلاصه درس"
+  };
 
   const toggleChecklist = (checkId: string) => {
     setLessons(prev => prev.map(l => {
@@ -44,13 +55,13 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ currentCourse = {} }
         <div className="space-y-2">
           <div className="flex items-center gap-2 text-xs text-[#120B2E] bg-[#FF007A]/10 px-3 py-1 rounded-full border border-[#FF007A]/30 w-fit">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>پلیر درس اختصاصی • {currentCourse.title}</span>
+            <span>پلیر درس اختصاصی • {course.title}</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-white">
-            {activeLesson.title}
+            {activeLesson?.title || "درس"}
           </h1>
           <p className="text-xs sm:text-sm text-[#7928CA]">
-            مدرس: <span className="text-white font-medium">{currentCourse.instructor}</span> • مدت زمان: {activeLesson.duration}
+            مدرس: <span className="text-white font-medium">{course.instructor}</span> • مدت زمان: {activeLesson?.duration || ""}
           </p>
         </div>
 
@@ -72,10 +83,10 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ currentCourse = {} }
           <div className="bg-[#120B2E] border border-[#7928CA]/50 rounded-3xl overflow-hidden shadow-2xl relative">
             <div className="aspect-video bg-[#120B2E] relative flex items-center justify-center group">
               <video 
-                src={activeLesson.videoUrl}
+                src={activeLesson?.videoUrl || "https://www.w3schools.com/html/mov_bbb.mp4"}
                 controls
                 className="w-full h-full object-cover"
-                poster={currentCourse.image}
+                poster={course?.image || coursesData[0].image}
               />
               <div className="absolute top-4 right-4 bg-[#120B2E]/80 backdrop-blur border border-[#7928CA]/40 text-xs text-[#FF007A] px-3 py-1.5 rounded-xl">
                 درس فعال: {activeLesson.title}
