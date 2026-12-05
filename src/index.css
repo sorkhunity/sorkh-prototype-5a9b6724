@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #120B2E;
+  --color-surface: #7928CA;
+  --color-accent: #FF007A;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: #FF007A;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  direction: rtl;
+  text-align: right;
+  min-height: 100vh;
+}
+
+/* Custom scrollbars for dark mode neon aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #120B2E;
+}
+::-webkit-scrollbar-thumb {
+  background: #7928CA;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF007A;
+}
+
+/* Animation utilities */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 0, 122, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 0, 122, 0.8);
+  }
+}
+
+.glow-accent {
+  animation: pulse-glow 3s infinite ease-in-out;
+}

@@ -1,2 +1,8 @@
-# sorkh-prototype-5a9b6724
-پلتفرم آموزش برنامه‌نویسی به سبک وایب کد — built with Sorkh.app
+# پلتفرم آموزش برنامه‌نویسی به سبک وایب کد
+
+Built with Sorkh.app Make.
+
+```
+npm install
+npm run dev
+```
