@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --color-dominant: #6C3BC5;
+  --color-dominant: #7E30E1;
   --color-secondary: #172554;
   --color-accent: #FFFFFF;
   --color-muted: #808080;
 }
 
 body {
-  background-color: #6C3BC5;
+  background-color: #7E30E1;
   color: #FFFFFF;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
 }
@@ -34,7 +34,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #6C3BC5;
+  background: #7E30E1;
 }
 
 ::-webkit-scrollbar-thumb {
