@@ -195,3 +195,62 @@ export const pricingPlans: PricingPlan[] = [
     ]
   }
 ];
+
+export interface N8nWorkflow {
+  id: string;
+  name: string;
+  triggerEvent: "user_signup" | "course_enroll" | "subscription_purchase" | "sandbox_execute";
+  triggerLabel: string;
+  status: "active" | "paused" | "testing";
+  executionsCount: number;
+  lastRun: string;
+  description: string;
+  targetWebhookNode: string;
+}
+
+export const initialN8nWorkflows: N8nWorkflow[] = [
+  {
+    id: "wf-1",
+    name: "خوش‌آمدگویی و صدور دسترسی ثبت‌نام",
+    triggerEvent: "user_signup",
+    triggerLabel: "ثبت‌نام کاربر جدید",
+    status: "active",
+    executionsCount: 1420,
+    lastRun: "۲ دقیقه پیش",
+    description: "ارسال ایمیل و پیامک خوش‌آمدگویی، تخصیص توکن‌های رایگان سندباکس و ثبت در CRM داخلی.",
+    targetWebhookNode: "Webhook -> SendGrid -> Telegram Bot"
+  },
+  {
+    id: "wf-2",
+    name: "تکمیل ثبت‌نام و فعال‌سازی دوره",
+    triggerEvent: "course_enroll",
+    triggerLabel: "شروع دوره جدید",
+    status: "active",
+    executionsCount: 890,
+    lastRun: "۱۵ دقیقه پیش",
+    description: "ایجاد کانال اختصاصی یادگیری، ارسال پکیج تمرینی و یادآور استریکس روزانه.",
+    targetWebhookNode: "Webhook -> Airtable -> Discord Notification"
+  },
+  {
+    id: "wf-3",
+    name: "پردازش پرداخت و ارتقای پلن اشتراک",
+    triggerEvent: "subscription_purchase",
+    triggerLabel: "خرید یا ارتقای اشتراک",
+    status: "active",
+    executionsCount: 312,
+    lastRun: "۱ ساعت پیش",
+    description: "صدور فاکتور رسمی، باز کردن دسترسی کامل به مسترکلاس‌ها و به‌روزرسانی وضعیت حساب کاربر.",
+    targetWebhookNode: "Webhook -> Stripe/Zarinpal -> DB Update"
+  },
+  {
+    id: "wf-4",
+    name: "اتوماسیون اجرای پرامپت سندباکس ابری",
+    triggerEvent: "sandbox_execute",
+    triggerLabel: "اجرای کد هوش مصنوعی",
+    status: "testing",
+    executionsCount: 4560,
+    lastRun: "چند لحظه پیش",
+    description: "بررسی امنیت کد تولیدی، بهینه‌سازی توکن‌های مصرفی و گزارش‌دهی خودکار به پنل مربی.",
+    targetWebhookNode: "Webhook -> OpenAI Proxy -> Logger"
+  }
+];
