@@ -24,18 +24,18 @@ import { ArrowRight } from 'lucide-react';
 
 export const GeneratedLanding = () => {
   return (
-    <div className="min-h-[400px] bg-[#49108B] text-white p-8 rounded-3xl border border-[#808080]/50 flex flex-col items-center justify-center text-center space-y-6">
-      <div className="bg-[#FFFFFF]/10 text-[#49108B] border border-[#FFFFFF]/30 px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-2">
+    <div className="min-h-[400px] bg-[#120B2E] text-white p-8 rounded-3xl border border-[#7928CA]/50 flex flex-col items-center justify-center text-center space-y-6">
+      <div className="bg-[#FF007A]/10 text-[#120B2E] border border-[#FF007A]/30 px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-2">
         <Sparkles className="w-4 h-4" />
         <span>اپلیکیشن ساخته‌شده بدون کد با Vibe Coding</span>
       </div>
       <h2 className="text-3xl font-black tracking-tight max-w-xl">
         محصول رویایی شما در چند ثانیه زنده شد!
       </h2>
-      <p className="text-sm text-[#808080] max-w-md">
+      <p className="text-sm text-[#7928CA] max-w-md">
         این کامپوننت مستقیماً از پرامپت شما در سندباکس ابری باروین آکادمی کامپایل شد.
       </p>
-      <button className="bg-[#FFFFFF] hover:bg-[#FFFFFF]/80 text-[#49108B] font-bold px-6 py-3 rounded-2xl shadow-xl transition-all flex items-center gap-2">
+      <button className="bg-[#FF007A] hover:bg-[#FF007A]/80 text-white font-bold px-6 py-3 rounded-2xl shadow-xl transition-all flex items-center gap-2">
         <span>مشاهده نسخه زنده</span>
         <ArrowRight className="w-4 h-4" />
       </button>
@@ -56,25 +56,25 @@ export const GeneratedLanding = () => {
   return (
     <div className="space-y-8 animate-fadeIn pb-16">
       {/* Header Banner */}
-      <div className="bg-[#49108B] border border-[#808080]/40 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xl">
+      <div className="bg-[#120B2E] border border-[#7928CA]/40 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xl">
         <div className="space-y-2">
-          <div className="flex items-center gap-2 text-xs text-[#49108B] bg-[#FFFFFF]/10 px-3 py-1 rounded-full border border-[#FFFFFF]/30 w-fit">
+          <div className="flex items-center gap-2 text-xs text-[#120B2E] bg-[#FF007A]/10 px-3 py-1 rounded-full border border-[#FF007A]/30 w-fit">
             <Cpu className="w-3.5 h-3.5" />
             <span>سندباکس ابری Vibe Coding • محیط زنده اجرا</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-white">
             آزمایشگاه پرامپت و ساخت بدون کد
           </h1>
-          <p className="text-xs sm:text-sm text-[#808080]">
+          <p className="text-xs sm:text-sm text-[#7928CA]">
             ایده خود را بنویسید؛ هوش مصنوعی باروین فوراً کدها و رابط کاربری آن را تولید می‌کند.
           </p>
         </div>
 
-        <div className="bg-[#808080]/20 border border-[#808080]/40 px-4 py-3 rounded-2xl flex items-center gap-3">
+        <div className="bg-[#7928CA]/20 border border-[#7928CA]/40 px-4 py-3 rounded-2xl flex items-center gap-3">
           <div className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></div>
           <div className="text-xs">
             <div className="text-white font-bold">موتور فعال: Barvin AI v3.5</div>
-            <div className="text-[#808080]/70">تعداد پرامپت‌های امروز: نامحدود</div>
+            <div className="text-[#7928CA]/70">تعداد پرامپت‌های امروز: نامحدود</div>
           </div>
         </div>
       </div>
@@ -82,23 +82,23 @@ export const GeneratedLanding = () => {
       {/* Workspace Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Prompt Input Form */}
-        <div className="bg-[#49108B] border border-[#808080]/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl flex flex-col justify-between">
+        <div className="bg-[#120B2E] border border-[#7928CA]/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl flex flex-col justify-between">
           <form onSubmit={handleGenerate} className="space-y-6">
             <div className="space-y-2">
               <label className="text-sm font-bold text-white flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-[#FFFFFF]" />
+                <Terminal className="w-4 h-4 text-[#FF007A]" />
                 <span>پرامپت یا ایده محصول خود را وارد کنید:</span>
               </label>
               <textarea
                 value={promptText}
                 onChange={(e) => setPromptText(e.target.value)}
                 placeholder="مثال: یک فرم ثبت‌نام مدرن با اعتبارات ابری و کارت‌های پیشرفته بساز..."
-                className="w-full bg-[#49108B] border border-[#808080]/40 rounded-2xl p-4 text-sm text-white placeholder-[#808080]/40 focus:outline-none focus:border-[#FFFFFF] h-40 resize-none leading-relaxed shadow-inner"
+                className="w-full bg-[#120B2E] border border-[#7928CA]/40 rounded-2xl p-4 text-sm text-white placeholder-[#7928CA]/40 focus:outline-none focus:border-[#FF007A] h-40 resize-none leading-relaxed shadow-inner"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold text-[#808080]">انتخاب مدل هوش مصنوعی:</label>
+              <label className="text-xs font-bold text-[#7928CA]">انتخاب مدل هوش مصنوعی:</label>
               <div className="grid grid-cols-2 gap-3">
                 {["Barvin-Vibe-v3.5 (Turbo)", "Barvin-Fullstack (Advanced)"].map((model) => (
                   <button
@@ -107,8 +107,8 @@ export const GeneratedLanding = () => {
                     onClick={() => setSelectedAiModel(model)}
                     className={`p-3 rounded-2xl text-xs font-bold border text-start transition-all ${
                       selectedAiModel === model
-                        ? "bg-[#FFFFFF] border-[#FFFFFF] text-[#49108B] shadow-md"
-                        : "bg-[#808080]/10 border-[#808080]/30 text-[#49108B] hover:bg-[#808080]/20"
+                        ? "bg-[#FF007A] border-[#FF007A] text-white shadow-md"
+                        : "bg-[#7928CA]/10 border-[#7928CA]/30 text-[#120B2E] hover:bg-[#7928CA]/20"
                     }`}
                   >
                     {model}
@@ -120,7 +120,7 @@ export const GeneratedLanding = () => {
             <button
               type="submit"
               disabled={isGenerating}
-              className="w-full bg-gradient-to-r from-[#808080] to-[#FFFFFF] hover:opacity-90 text-white font-black py-4 rounded-2xl shadow-xl transition-all flex items-center justify-center gap-3 disabled:opacity-50"
+              className="w-full bg-gradient-to-r from-[#7928CA] to-[#FF007A] hover:opacity-90 text-white font-black py-4 rounded-2xl shadow-xl transition-all flex items-center justify-center gap-3 disabled:opacity-50"
             >
               {isGenerating ? (
                 <>
@@ -136,8 +136,8 @@ export const GeneratedLanding = () => {
             </button>
           </form>
 
-          <div className="bg-[#808080]/10 border border-[#808080]/30 p-4 rounded-2xl text-xs text-[#49108B] flex items-start gap-3 mt-4">
-            <Sparkles className="w-4 h-4 text-[#FFFFFF] shrink-0 mt-0.5" />
+          <div className="bg-[#7928CA]/10 border border-[#7928CA]/30 p-4 rounded-2xl text-xs text-[#120B2E] flex items-start gap-3 mt-4">
+            <Sparkles className="w-4 h-4 text-[#FF007A] shrink-0 mt-0.5" />
             <div>
               <span className="font-bold text-white">نکته برای آریا:</span> در وایب کدینگ نیازی به دانستن سینتکس نیست. کافیست دقیقاً توصیف کنید چه می‌خواهید تا هوش مصنوعی کدهای تمیز تولید کند.
             </div>
@@ -145,7 +145,7 @@ export const GeneratedLanding = () => {
         </div>
 
         {/* Output & Preview Box */}
-        <div className="bg-[#49108B] border border-[#808080]/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl flex flex-col justify-between">
+        <div className="bg-[#120B2E] border border-[#7928CA]/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl flex flex-col justify-between">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-white flex items-center gap-2">
@@ -155,7 +155,7 @@ export const GeneratedLanding = () => {
               {generatedOutput && (
                 <button
                   onClick={handleCopyCode}
-                  className="bg-[#808080]/30 hover:bg-[#808080]/50 text-white text-xs px-3 py-1.5 rounded-xl border border-[#808080]/50 flex items-center gap-1.5 transition-all"
+                  className="bg-[#7928CA]/30 hover:bg-[#7928CA]/50 text-white text-xs px-3 py-1.5 rounded-xl border border-[#7928CA]/50 flex items-center gap-1.5 transition-all"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? "کپی شد!" : "کپی کد"}</span>
@@ -164,14 +164,14 @@ export const GeneratedLanding = () => {
             </div>
 
             {isGenerating ? (
-              <div className="aspect-video bg-[#49108B] rounded-2xl border border-[#808080]/30 flex flex-col items-center justify-center space-y-4">
-                <div className="w-12 h-12 rounded-full border-4 border-[#808080] border-t-[#FFFFFF] animate-spin"></div>
-                <p className="text-xs text-[#808080] animate-pulse">در حال تحلیل پرامپت و ساخت کامپوننت‌های واکنش‌گرا...</p>
+              <div className="aspect-video bg-[#120B2E] rounded-2xl border border-[#7928CA]/30 flex flex-col items-center justify-center space-y-4">
+                <div className="w-12 h-12 rounded-full border-4 border-[#7928CA] border-t-[#FF007A] animate-spin"></div>
+                <p className="text-xs text-[#7928CA] animate-pulse">در حال تحلیل پرامپت و ساخت کامپوننت‌های واکنش‌گرا...</p>
               </div>
             ) : generatedOutput ? (
               <div className="space-y-4">
-                <div className="bg-[#49108B] border border-[#808080]/40 rounded-2xl p-4 font-mono text-xs text-[#FFFFFF] overflow-x-auto max-h-72 shadow-inner">
-                  <pre className="text-[#FFFFFF]">{generatedOutput}</pre>
+                <div className="bg-[#120B2E] border border-[#7928CA]/40 rounded-2xl p-4 font-mono text-xs text-[#FF007A] overflow-x-auto max-h-72 shadow-inner">
+                  <pre className="text-[#FF007A]">{generatedOutput}</pre>
                 </div>
                 <div className="bg-emerald-950/20 border border-emerald-500/30 p-4 rounded-2xl flex items-center justify-between text-xs">
                   <span className="text-emerald-300 font-bold">وضعیت: کامپایل موفق و آماده دیپلوی ابری</span>
@@ -179,10 +179,10 @@ export const GeneratedLanding = () => {
                 </div>
               </div>
             ) : (
-              <div className="aspect-video bg-[#49108B] rounded-2xl border border-[#808080]/30 flex flex-col items-center justify-center text-center p-8 space-y-3">
-                <Terminal className="w-12 h-12 text-[#808080]/50" />
+              <div className="aspect-video bg-[#120B2E] rounded-2xl border border-[#7928CA]/30 flex flex-col items-center justify-center text-center p-8 space-y-3">
+                <Terminal className="w-12 h-12 text-[#7928CA]/50" />
                 <p className="text-sm font-bold text-white">هنوز پرامپتی اجرا نشده است</p>
-                <p className="text-xs text-[#808080]/70 max-w-xs">
+                <p className="text-xs text-[#7928CA]/70 max-w-xs">
                   پرامپت خود را در پنل سمت چپ وارد کرده و دکمه تولید را بزنید تا خروجی را اینجا مشاهده کنید.
                 </p>
               </div>
