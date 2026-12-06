@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, Building2, ExternalLink, Search, X } from "lucide-react";
 import { ORGANIZATION_CATEGORIES, type OrganizationCategory } from "../data/organizations";
@@ -44,7 +44,7 @@ export default function OrganizationServices({ business = "", className = "" }: 
     <button type="button" onClick={() => setOpen(true)} className={"inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-current/20 px-3 py-2 text-sm font-medium transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 " + className}>
       <Building2 className="size-4" aria-hidden="true" />خدمات سازمان‌ها
     </button>
-    {open && createPortal(<dialog ref={dialog} aria-label="خدمات سازمان‌ها" onCancel={(event) => { event.preventDefault(); close(); }} className="fixed inset-0 m-auto flex h-[min(84dvh,780px)] w-[min(940px,calc(100%-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-background p-0 text-foreground shadow-2xl backdrop:bg-foreground/50" style={{ backgroundColor: "var(--background, #ffffff)", color: "var(--foreground, #172033)" }}>
+    {open && createPortal(<dialog ref={dialog} aria-label="خدمات سازمان‌ها" onCancel={(event) => { event.preventDefault(); close(); }} className="fixed inset-0 m-auto flex h-[min(84dvh,780px)] w-[min(940px,calc(100%-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-background p-0 text-foreground shadow-2xl backdrop:bg-foreground/50" style={{ backgroundColor: "#ffffff", color: "#172033", "--background": "#ffffff", "--foreground": "#172033", "--card": "#ffffff", "--card-foreground": "#172033", "--muted-foreground": "#526075", "--primary": "#6d28d9", "--primary-foreground": "#ffffff", "--border": "#d8dee9", "--input": "#cbd5e1", "--secondary": "#eef2f7" } as CSSProperties}>
       <div className="flex items-start gap-3 border-b border-border p-4 sm:p-5">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Building2 className="size-5" /></span>
         <div className="min-w-0 flex-1"><h2 className="text-lg font-bold">خدمات سازمان‌ها</h2><p className="mt-1 text-xs leading-5 text-muted-foreground">سازمان مرتبط را پیدا کن و ببین کسب‌وکارت چه خدماتی می‌تواند به آن پیشنهاد دهد.</p></div>
