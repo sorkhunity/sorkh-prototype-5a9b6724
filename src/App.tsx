@@ -39,9 +39,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#172554] text-[#FFFFFF] flex flex-col font-sans selection:bg-[#FFFFFF] selection:text-white" dir="rtl">
+    <div className="min-h-dvh bg-[#6C3BC5] text-[#FFFFFF] flex flex-col font-sans selection:bg-[#FFFFFF] selection:text-[#6C3BC5]" dir="rtl">
       {/* Top Header */}
-      <header className="sticky top-0 z-50 bg-[#172554]/95 backdrop-blur-xl border-b border-[#808080]/30 px-3 sm:px-6 lg:px-8 py-3 transition-all shadow-xl">
+      <header className="sticky top-0 z-50 bg-[#6C3BC5]/95 backdrop-blur-xl border-b border-[#808080]/30 px-3 sm:px-6 lg:px-8 py-3 transition-all shadow-xl">
         <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-12 items-center gap-4">
           {/* Logo & Brand (Cols 1-2 on mobile, 3 on desktop) */}
           <div className="col-span-1 lg:col-span-3 flex items-center">
@@ -50,14 +50,14 @@ export default function App() {
               className="flex items-center gap-2.5 group text-start focus:outline-none"
             >
               <div className="w-10 h-10 lg:w-11 lg:h-11 rounded-2xl bg-gradient-to-tr from-[#808080] to-[#FFFFFF] p-0.5 shadow-lg group-hover:scale-105 transition-transform flex-shrink-0">
-                <div className="w-full h-full bg-[#172554] rounded-[14px] flex items-center justify-center">
+                <div className="w-full h-full bg-[#6C3BC5] rounded-[14px] flex items-center justify-center">
                   <Sparkles className="w-5 h-5 lg:w-6 lg:h-6 text-[#FFFFFF] animate-pulse" />
                 </div>
               </div>
               <div className="min-w-0">
                 <div className="font-black text-sm lg:text-base text-white tracking-wide flex items-center gap-1.5 truncate">
                   <span className="truncate">باروین آکادمی</span>
-                  <span className="bg-[#FFFFFF] text-[#172554] text-[9px] px-1.5 py-0.5 rounded-full font-bold shadow-sm hidden sm:inline-block">
+                  <span className="bg-[#FFFFFF] text-[#6C3BC5] text-[9px] px-1.5 py-0.5 rounded-full font-bold shadow-sm hidden sm:inline-block">
                     Vibe AI
                   </span>
                 </div>
@@ -69,7 +69,7 @@ export default function App() {
           </div>
 
           {/* Desktop Nav (Cols 6 on desktop) */}
-          <nav className="hidden lg:flex lg:col-span-6 items-center justify-center gap-1 bg-[#172554]/90 border border-[#808080]/40 p-1.5 rounded-2xl shadow-inner">
+          <nav className="hidden lg:flex lg:col-span-6 items-center justify-center gap-1 bg-[#172554]/60 border border-[#808080]/40 p-1.5 rounded-2xl shadow-inner">
             <button
               onClick={() => changeTab("home")}
               className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
@@ -129,7 +129,7 @@ export default function App() {
               onClick={() => changeTab("pricing")}
               className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === "pricing"
-                  ? "bg-[#FFFFFF] text-[#172554] shadow-md"
+                  ? "bg-[#FFFFFF] text-[#6C3BC5] shadow-md"
                   : "text-[#808080] hover:text-white hover:bg-[#808080]/20"
               }`}
             >
@@ -140,7 +140,7 @@ export default function App() {
 
           {/* User Persona Widget & Mobile Menu Toggle (Col 1 on mobile, 3 on desktop) */}
           <div className="col-span-1 lg:col-span-3 flex items-center justify-end gap-2.5">
-            <div className="hidden sm:flex items-center gap-2 bg-[#172554]/90 border border-[#808080]/40 px-3 py-1.5 rounded-2xl shadow-sm">
+            <div className="hidden sm:flex items-center gap-2 bg-[#172554]/60 border border-[#808080]/40 px-3 py-1.5 rounded-2xl shadow-sm">
               <img
                 src={userProfile.avatar}
                 alt={userProfile.name}
@@ -149,7 +149,7 @@ export default function App() {
               <div className="text-start min-w-0">
                 <div className="text-xs font-bold text-white flex items-center gap-1 truncate">
                   <span className="truncate">{userProfile.name}</span>
-                  <span className="text-[9px] text-[#172554] bg-[#FFFFFF]/10 px-1 py-0.2 rounded font-mono">
+                  <span className="text-[9px] text-[#6C3BC5] bg-[#FFFFFF]/10 px-1 py-0.2 rounded font-mono">
                     {userProfile.city}
                   </span>
                 </div>
