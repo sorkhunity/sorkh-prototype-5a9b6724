@@ -41,118 +41,120 @@ export default function App() {
   return (
     <div className="min-h-dvh bg-[#120B2E] text-[#FF007A] flex flex-col font-sans selection:bg-[#FF007A] selection:text-white" dir="rtl">
       {/* Top Header */}
-      <header className="sticky top-0 z-40 bg-[#120B2E]/90 backdrop-blur-md border-b border-[#7928CA]/30 px-4 sm:px-8 py-3.5 transition-all">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          {/* Logo & Brand */}
-          <button
-            onClick={() => changeTab("home")}
-            className="flex items-center gap-3 group text-start focus:outline-none"
-          >
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#7928CA] to-[#FF007A] p-0.5 shadow-lg group-hover:scale-105 transition-transform">
-              <div className="w-full h-full bg-[#120B2E] rounded-[14px] flex items-center justify-center">
-                <Sparkles className="w-6 h-6 text-[#FF007A] animate-pulse" />
-              </div>
-            </div>
-            <div>
-              <div className="font-black text-lg text-white tracking-wide flex items-center gap-1.5">
-                <span>باروین آکادمی</span>
-                <span className="bg-[#FF007A] text-white text-[10px] px-2 py-0.5 rounded-full font-bold shadow-sm">
-                  Vibe AI
-                </span>
-              </div>
-              <div className="text-[11px] text-[#7928CA]/80 flex items-center gap-1">
-                <span>پلتفرم ساخت بدون کد</span>
-              </div>
-            </div>
-          </button>
-
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-1 bg-[#120B2E]/80 border border-[#7928CA]/40 p-1.5 rounded-2xl shadow-inner">
+      <header className="sticky top-0 z-50 bg-[#120B2E]/95 backdrop-blur-xl border-b border-[#7928CA]/30 px-3 sm:px-6 lg:px-8 py-3 transition-all shadow-xl">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-12 items-center gap-4">
+          {/* Logo & Brand (Cols 1-2 on mobile, 3 on desktop) */}
+          <div className="col-span-1 lg:col-span-3 flex items-center">
             <button
               onClick={() => changeTab("home")}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              className="flex items-center gap-2.5 group text-start focus:outline-none"
+            >
+              <div className="w-10 h-10 lg:w-11 lg:h-11 rounded-2xl bg-gradient-to-tr from-[#7928CA] to-[#FF007A] p-0.5 shadow-lg group-hover:scale-105 transition-transform flex-shrink-0">
+                <div className="w-full h-full bg-[#120B2E] rounded-[14px] flex items-center justify-center">
+                  <Sparkles className="w-5 h-5 lg:w-6 lg:h-6 text-[#FF007A] animate-pulse" />
+                </div>
+              </div>
+              <div className="min-w-0">
+                <div className="font-black text-sm lg:text-base text-white tracking-wide flex items-center gap-1.5 truncate">
+                  <span className="truncate">باروین آکادمی</span>
+                  <span className="bg-[#FF007A] text-white text-[9px] px-1.5 py-0.5 rounded-full font-bold shadow-sm hidden sm:inline-block">
+                    Vibe AI
+                  </span>
+                </div>
+                <div className="text-[10px] lg:text-[11px] text-[#7928CA]/90 truncate">
+                  پلتفرم ساخت بدون کد
+                </div>
+              </div>
+            </button>
+          </div>
+
+          {/* Desktop Nav (Cols 6 on desktop) */}
+          <nav className="hidden lg:flex lg:col-span-6 items-center justify-center gap-1 bg-[#120B2E]/90 border border-[#7928CA]/40 p-1.5 rounded-2xl shadow-inner">
+            <button
+              onClick={() => changeTab("home")}
+              className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === "home"
                   ? "bg-[#7928CA] text-white shadow-md"
                   : "text-[#7928CA] hover:text-white hover:bg-[#7928CA]/20"
               }`}
             >
-              <Sparkles className="w-4 h-4 text-[#FF007A]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#FF007A]" />
               <span>معرفی محصول</span>
             </button>
             <button
               onClick={() => changeTab("dashboard")}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === "dashboard"
                   ? "bg-[#7928CA] text-white shadow-md"
                   : "text-[#7928CA] hover:text-white hover:bg-[#7928CA]/20"
               }`}
             >
-              <LayoutDashboard className="w-4 h-4 text-[#FF007A]" />
+              <LayoutDashboard className="w-3.5 h-3.5 text-[#FF007A]" />
               <span>داشبورد آریا</span>
             </button>
             <button
               onClick={() => changeTab("catalog")}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === "catalog"
                   ? "bg-[#7928CA] text-white shadow-md"
                   : "text-[#7928CA] hover:text-white hover:bg-[#7928CA]/20"
               }`}
             >
-              <BookOpen className="w-4 h-4 text-[#FF007A]" />
-              <span>کاتالوگ دوره‌ها</span>
+              <BookOpen className="w-3.5 h-3.5 text-[#FF007A]" />
+              <span>کاتالوگ</span>
             </button>
             <button
               onClick={() => changeTab("player")}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === "player"
                   ? "bg-[#7928CA] text-white shadow-md"
                   : "text-[#7928CA] hover:text-white hover:bg-[#7928CA]/20"
               }`}
             >
-              <PlayCircle className="w-4 h-4 text-[#FF007A]" />
+              <PlayCircle className="w-3.5 h-3.5 text-[#FF007A]" />
               <span>پلیر درس</span>
             </button>
             <button
               onClick={() => changeTab("sandbox")}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === "sandbox"
                   ? "bg-[#7928CA] text-white shadow-md"
                   : "text-[#7928CA] hover:text-white hover:bg-[#7928CA]/20"
               }`}
             >
-              <Terminal className="w-4 h-4 text-[#FF007A]" />
-              <span>سندباکس ابری</span>
+              <Terminal className="w-3.5 h-3.5 text-[#FF007A]" />
+              <span>سندباکس</span>
             </button>
             <button
               onClick={() => changeTab("pricing")}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === "pricing"
                   ? "bg-[#FF007A] text-white shadow-md"
                   : "text-[#7928CA] hover:text-white hover:bg-[#7928CA]/20"
               }`}
             >
-              <CreditCard className="w-4 h-4 text-white" />
-              <span>تعرفه پلن‌ها</span>
+              <CreditCard className="w-3.5 h-3.5 text-white" />
+              <span>تعرفه</span>
             </button>
           </nav>
 
-          {/* User Persona Widget & Mobile Menu Toggle */}
-          <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-2.5 bg-[#120B2E] border border-[#7928CA]/40 px-3.5 py-2 rounded-2xl shadow-sm">
+          {/* User Persona Widget & Mobile Menu Toggle (Col 1 on mobile, 3 on desktop) */}
+          <div className="col-span-1 lg:col-span-3 flex items-center justify-end gap-2.5">
+            <div className="hidden sm:flex items-center gap-2 bg-[#120B2E]/90 border border-[#7928CA]/40 px-3 py-1.5 rounded-2xl shadow-sm">
               <img
                 src={userProfile.avatar}
                 alt={userProfile.name}
-                className="w-8 h-8 rounded-xl object-cover border border-[#FF007A]"
+                className="w-7 h-7 rounded-xl object-cover border border-[#FF007A] flex-shrink-0"
               />
-              <div className="text-start">
-                <div className="text-xs font-bold text-white flex items-center gap-1">
-                  <span>{userProfile.name}</span>
-                  <span className="text-[10px] text-[#120B2E] bg-[#FF007A]/10 px-1.5 py-0.5 rounded-md font-mono">
+              <div className="text-start min-w-0">
+                <div className="text-xs font-bold text-white flex items-center gap-1 truncate">
+                  <span className="truncate">{userProfile.name}</span>
+                  <span className="text-[9px] text-[#120B2E] bg-[#FF007A]/10 px-1 py-0.2 rounded font-mono">
                     {userProfile.city}
                   </span>
                 </div>
                 <div className="text-[10px] text-[#7928CA] flex items-center gap-1">
-                  <Flame className="w-3 h-3 text-[#FF007A] fill-[#FF007A]" />
+                  <Flame className="w-3 h-3 text-[#FF007A] fill-[#FF007A] flex-shrink-0" />
                   <span>{userProfile.streakDays} روز استریک</span>
                 </div>
               </div>
@@ -160,10 +162,10 @@ export default function App() {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl bg-[#7928CA]/20 border border-[#7928CA]/40 text-white hover:bg-[#7928CA]/40 transition-colors"
+              className="lg:hidden p-2.5 rounded-2xl bg-[#7928CA]/20 border border-[#7928CA]/40 text-white hover:bg-[#7928CA]/40 transition-colors flex items-center justify-center"
               aria-label="منوی موبایل"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5 text-[#FF007A]" /> : <Menu className="w-5 h-5 text-white" />}
             </button>
           </div>
         </div>

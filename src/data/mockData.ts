@@ -1,24 +1,13 @@
-export const brandTokens = {
-  dominantBg: "#120B2E",    // 60% - Deep space background
-  secondaryCard: "#7928CA", // 30% - Cards, secondary surfaces, nav
-  accentCta: "#FF007A",     // 10% - Primary buttons, badges, highlights
-  textLight: "#FF007A",
-  textMuted: "#7928CA",
-  borderCol: "#7928CA"
-};
-
 export interface Course {
   id: string;
   title: string;
-  slug: string;
-  description: string;
-  category: string;
-  level: string;
+  category: "ai_nocode" | "business" | "ai_advanced";
   duration: string;
   lessonsCount: number;
   instructor: string;
   image: string;
   progress: number;
+  description: string;
   featured?: boolean;
 }
 
@@ -27,85 +16,92 @@ export interface Lesson {
   courseId: string;
   title: string;
   duration: string;
-  videoUrl: string;
   completed: boolean;
-  checklist: { id: string; text: string; done: boolean }[];
+  videoUrl: string;
   summary: string;
+  keyTakeaways: string[];
 }
 
 export interface UserProfile {
   name: string;
-  age: number;
-  city: string;
   role: string;
-  streakDays: number;
-  completedCoursesCount: number;
-  totalXp: number;
+  city: string;
   avatar: string;
+  streakDays: number;
+  xpPoints: number;
+  completedLessonsCount: number;
+  activeProjects: number;
 }
 
 export interface PricingPlan {
   id: string;
   name: string;
-  priceToman: number;
-  priceLabel: string;
+  priceMonthly: string;
+  priceAnnual: string;
   popular?: boolean;
+  description: string;
   features: string[];
-  color: string;
 }
 
 export const initialUser: UserProfile = {
-  name: "آریا",
-  age: 22,
+  name: "آریا کریمی",
+  role: "طراح محصول و مشتاق هوش مصنوعی",
   city: "اصفهان",
-  role: "دانشجو و طراح محصول بدون کد",
-  streakDays: 7,
-  completedCoursesCount: 2,
-  totalXp: 1420,
-  avatar: "/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg"
+  avatar: "/__l5e/assets-v1/37676bb5-fabf-42e6-97a0-a98cdbd1de16/prototype-workplace.jpg",
+  streakDays: 14,
+  xpPoints: 2450,
+  completedLessonsCount: 18,
+  activeProjects: 3,
 };
 
 export const coursesData: Course[] = [
   {
     id: "c1",
-    title: "مسترکلاس وایب کدینگ (Vibe Coding) با هوش مصنوعی",
-    slug: "vibe-coding-masterclass",
-    description: "ساخت اپلیکیشن‌های فول‌استک مدرن فقط با پرامپت‌نویسی دقیق و ابزارهای هوش مصنوعی بدون درگیر شدن با سینتکس‌های پیچیده.",
-    category: "هوش مصنوعی و نوکد",
-    level: "مقدماتی تا پیشرفته",
-    duration: "۸ ساعت",
+    title: "مسترکلاس ساخت اپلیکیشن با هوش مصنوعی و وایب‌کدینگ",
+    category: "ai_nocode",
+    duration: "۴ ساعت و ۳۰ دقیقه",
     lessonsCount: 12,
-    instructor: "هوش مصنوعی باروین (AI Mentor)",
+    instructor: "دکتر سهراب باروین",
     image: "/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg",
-    progress: 45,
-    featured: true
+    progress: 75,
+    description: "یاد بگیرید چگونه با پرامپت‌نویسی پیشرفته و ابزارهای بدون کد، برنامه‌های فول‌استک تمام‌عیار بسازید بدون اینکه خطی کد بنویسید.",
+    featured: true,
   },
   {
     id: "c2",
-    title: "ساخت داشبوردهای مالی و استارتاپی بدون کد",
-    slug: "no-code-financial-dashboards",
-    description: "طراحی و توسعه داشبوردهای تحلیلی حرفه‌ای با اتصال به دیتابیس‌های ابری و ساختار ویبی.",
-    category: "توسعه کسب‌وکار",
-    level: "متوسط",
-    duration: "۵ ساعت",
+    title: "مهندسی پرامپت و اتوماسیون هوشمند کسب‌وکار",
+    category: "ai_advanced",
+    duration: "۳ ساعت",
     lessonsCount: 8,
-    instructor: "دکتر سارا مهدوی",
+    instructor: "نیما رضایی",
     image: "/__l5e/assets-v1/1976ccb6-1d2e-4dd1-8031-88f332e16f8a/prototype-finance.jpg",
-    progress: 10,
-    featured: true
+    progress: 30,
+    description: "تکنیک‌های حرفه‌ای ساخت ایجنت‌های هوش مصنوعی، خودکارسازی بازاریابی و تحلیل داده‌های مالی با مدل‌های زبانی بزرگ.",
+    featured: true,
   },
   {
     id: "c3",
-    title: "اتوماسیون هوشمند و ایجنت‌های چت‌بات بدون کد",
-    slug: "ai-agents-automation",
-    description: "پیاده‌سازی ایجنت‌های خودکار برای پاسخگویی به مشتریان و مدیریت تسک‌ها با پرامپت‌های پیشرفته.",
-    category: "هوش مصنوعی",
-    level: "پیشرفته",
-    duration: "۶ ساعت",
-    lessonsCount: 10,
-    instructor: "آراد رادمنش",
+    title: "استارتاپ ناب با هوش مصنوعی و وایب‌کدینگ",
+    category: "business",
+    duration: "۵ ساعت",
+    lessonsCount: 15,
+    instructor: "سارا مهدوی",
     image: "/__l5e/assets-v1/37676bb5-fabf-42e6-97a0-a98cdbd1de16/prototype-workplace.jpg",
-    progress: 0
+    progress: 0,
+    description: "از ایده تا جذب سرمایه: چگونه با ابزارهای No-Code و AI محصول خود را در کمتر از دو هفته اعتبارسنجی و لانچ کنید.",
+    featured: false,
+  },
+  {
+    id: "c4",
+    title: "طراحی UI/UX با الهام از هوش مصنوعی و طراحی مدرن",
+    category: "ai_nocode",
+    duration: "۳ ساعت و ۱۵ دقیقه",
+    lessonsCount: 10,
+    instructor: "آرمان صادقی",
+    image: "/__l5e/assets-v1/223c68d9-64db-4c3c-a572-34b853d2ec54/prototype-commerce.jpg",
+    progress: 0,
+    description: "آشنایی با اصول روانشناسی رنگ‌ها، دیزاین‌سیستم‌های تاریک (Dark Mode) و بهینه‌سازی تجربه‌کاربری با کمک ابزارهای مولد.",
+    featured: false,
   }
 ];
 
@@ -113,98 +109,89 @@ export const lessonsData: Lesson[] = [
   {
     id: "l1",
     courseId: "c1",
-    title: "مفهوم Vibe Coding و فلسفه حذف سینتکس‌های سخت",
-    duration: "۱۵ دقیقه",
-    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    title: "مقدمه بر وایب‌کدینگ و فلسفه هوش مصنوعی مولد",
+    duration: "۱۸ دقیقه",
     completed: true,
-    checklist: [
-      { id: "cl1", text: "درک تفاوت برنامه‌نویسی سنتی با وایب کدینگ", done: true },
-      { id: "cl2", text: "نصب و راه‌اندازی دستیار هوش مصنوعی در محیط ابری", done: true }
-    ],
-    summary: "در این درس یاد می‌گیریم چطور بدون نوشتن خط به خط کدهای جاوااسکریپت یا پایتون، با دستورات زبانی منظومه‌ساری کنیم."
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    summary: "در این درس یاد می‌گیرید که چگونه زبان طبیعی انسان جایگزین کدهای پیچیده می‌شود و نقش شما از برنامه‌نویس به کارگردان محصول تغییر می‌کند.",
+    keyTakeaways: [
+      "آشنایی با مفهوم Vibe Coding و سرعت توسعه x10",
+      "شناخت قابلیت‌های مدل‌های زبانی در تولید ساختار اپلیکیشن",
+      "تنظیم ذهنیت برای حل مسئله بدون نیاز به نحو دستوری (Syntax)"
+    ]
   },
   {
     id: "l2",
     courseId: "c1",
-    title: "طراحی پرامپت‌های ساختاریافته برای تولید کامپوننت",
-    duration: "۲۲ دقیقه",
-    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    title: "ساختاردهی پرامپت‌های چندمرحله‌ای برای کامپوننت‌های واکنش‌گرا",
+    duration: "۲۵ دقیقه",
     completed: true,
-    checklist: [
-      { id: "cl3", text: "فرمول نوشتن پرامپت چهار مرحله‌ای (نقش، زمینه، وظیفه، خروجی)", done: true },
-      { id: "cl4", text: "ساخت اولین کارت محصول واکنش‌گرا با یک پرامپت", done: true }
-    ],
-    summary: "آشنایی با مهندسی پرامپت پیشرفته ویژه توسعه‌دهندگان نوکد و طراحان محصول."
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    summary: "چگونه به هوش مصنوعی دستور دهیم دقیقاً آنچه را که در ذهن داریم با پالت رنگی و استانداردهای واکنش‌گرا پیاده‌سازی کند.",
+    keyTakeaways: [
+      "اصول نوشتن پرامپت‌های متنی ساختاریافته (Context + Task + Output)",
+      "تعیین دیزاین‌سیستم، پالت رنگ و فونت در پرامپت اولیه",
+      "مدیریت خطاهای رایج تولید کد توسط هوش مصنوعی"
+    ]
   },
   {
     id: "l3",
     courseId: "c1",
-    title: "اتصال دیتابیس ابری و مدیریت State بدون کد",
-    duration: "۳۰ دقیقه",
-    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    title: "اتصال پایگاه داده ابری و مدیریت ایجنت‌ها در سندباکس",
+    duration: "۳۲ دقیقه",
     completed: false,
-    checklist: [
-      { id: "cl5", text: "ایجاد جداول داده با فرمت JSON و ساختار ابری", done: false },
-      { id: "cl6", text: "برقراری ارتباط دوطرفه بین فرم ثبت‌نام و دیتابیس", done: false }
-    ],
-    summary: "چگونه دیتابیس‌های امن را با راهنمایی هوش مصنوعی به اپلیکیشن خود متصل کنیم."
-  },
-  {
-    id: "l4",
-    courseId: "c1",
-    title: "دیپلوی آنی و ارائه محصول به دنیا",
-    duration: "۱۸ دقیقه",
     videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
-    completed: false,
-    checklist: [
-      { id: "cl7", text: "آماده‌سازی پروژه برای انتشار روی بستر ابری", done: false },
-      { id: "cl8", text: "اشتراک‌گذاری لینک محصول در رزومه و شبکه‌های اجتماعی", done: false }
-    ],
-    summary: "مراحل نهایی انتشار و تست کارایی نرم‌افزار ساخته‌شده."
+    summary: "پیاده‌سازی پایگاه داده بومی، ذخیره‌سازی اطلاعات کاربران و تست تعاملات بلادرنگ بدون نیاز به تنظیم سرورهای پیچیده.",
+    keyTakeaways: [
+      "کار با دیتابیس ابری داخلی برای اپلیکیشن‌های وب",
+      "مدیریت توکن‌ها و درخواست‌های ایجنت‌های هوش مصنوعی",
+      "تست و عیب‌یابی آنی در محیط سندباکس"
+    ]
   }
 ];
 
 export const pricingPlans: PricingPlan[] = [
   {
-    id: "bronze",
-    name: "پلن برنزی",
-    priceToman: 1000000,
-    priceLabel: "۱,۰۰۰,۰۰۰ تومان",
+    id: "starter",
+    name: "پلن پایه وایب",
+    priceMonthly: "۲۹۰,۰۰۰",
+    priceAnnual: "۲,۴۰۰,۰۰۰",
     popular: false,
+    description: "مناسب برای دانشجویان و علاقه‌مندان شروع یادگیری هوش مصنوعی و وایب‌کدینگ.",
     features: [
-      "دسترسی کامل به دوره‌های مقدماتی وایب کدینگ",
-      "گواهی پایان دوره رسمی باروین",
-      "دسترسی به سندباکس تمرینی ابری محدود",
-      "پشتیبانی انجمن کاربران"
-    ],
-    color: "#7928CA"
+      "دسترسی به کاتالوگ دوره‌های مقدماتی",
+      "۵۰ درخواست رایگان سندباکس هوش مصنوعی",
+      "عضویت در انجمن خصوصی دانشجویان",
+      "پشتیبانی تیکتی"
+    ]
   },
   {
-    id: "silver",
-    name: "پلن نقره‌ای",
-    priceToman: 2000000,
-    priceLabel: "۲,۰۰0,۰۰۰ تومان",
+    id: "pro",
+    name: "پلن حرفه‌ای سازنده",
+    priceMonthly: "۶۹۰,۰۰۰",
+    priceAnnual: "۵,۹۰۰,۰۰۰",
     popular: true,
+    description: "مناسب برای طراحان، فریلنسرها و استارتاپ‌هایی که می‌خواهند سریع محصول بسازند.",
     features: [
-      "دسترسی به تمام دوره‌های فعلی و آینده",
-      "سندباکس ابری نامحدود با هوش مصنوعی اختصاصی",
-      "بررسی پروژه‌ها توسط منتورهای ارشد",
-      "عضویت در گروه ویژه کارآموزان اصفهان و سراسر کشور"
-    ],
-    color: "#FF007A"
+      "دسترسی کامل به تمام دوره‌ها و مسترکلاس‌ها",
+      "درخواست نامحدود در سندباکس ابری هوش مصنوعی",
+      "گواهینامه معتبر پایان دوره باروین",
+      "پشتیبانی اختصاصی و جلسات پرسش و پاسخ هفتگی",
+      "دسترسی زودهنگام به ماژول‌های پیشرفته"
+    ]
   },
   {
-    id: "gold",
-    name: "پلن طلایی VIP",
-    priceToman: 2500000,
-    priceLabel: "۲,۵۰۰,۰۰۰ تومان",
+    id: "enterprise",
+    name: "پلن تیم‌ها و سازمان‌ها",
+    priceMonthly: "۱,۸۹۰,۰۰۰",
+    priceAnnual: "۱۵,۹۰۰,۰۰۰",
     popular: false,
+    description: "ویژه شرکت‌ها و تیم‌های محصول که به دنبال ارتقای مهارت تیم خود هستند.",
     features: [
-      "تمام امکانات پلن نقره‌ای بدون محدودیت",
-      "جلسات مشاوره و رفع اشکال خصوصی هفتگی با اساتید",
-      "معرفی مستقیم به استارتاپ‌ها برای جذب پروژه و کارآموزی",
-      "تضمین یادگیری ساخت ۳ محصول واقعی برای رزومه"
-    ],
-    color: "#7928CA"
+      "اکانت اختصاصی گروهی با داشبورد مدیریتی",
+      "پروژه‌های اختصاصی سفارشی‌سازی شده",
+      "مشاوره مستقیم با دکتر سهراب باروین",
+      "گواهینامه سازمانی و تضمین مهارت"
+    ]
   }
 ];
