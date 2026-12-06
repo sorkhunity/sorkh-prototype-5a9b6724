@@ -5,20 +5,31 @@
 @layer base {
   body {
     background-color: #120B2E;
-    color: #F3F8FF;
+    color: #F3F8FF !important;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   }
 }
 
-/* Global text color override for all paragraphs, spans, headings, and lists to ensure #F3F8FF */
-p, span, h1, h2, h3, h4, h5, h6, label, li, a, button {
+/* Force global text color #F3F8FF across all text-rendering elements unless specifically marked with accent/purple */
+body, p, span, h1, h2, h3, h4, h5, h6, label, li, a, button, input, textarea, div {
+  color: inherit;
+}
+
+/* Override all general text elements to #F3F8FF with high specificity */
+p, span, h1, h2, h3, h4, h5, h6, label, li, span:not([class*="text-"]):not([class*="bg-"]), div:not([class*="text-"]):not([class*="bg-"]) {
   color: #F3F8FF;
 }
 
-/* Specific exceptions where brand accent or dark contrast is needed */
+/* Specific interactive/muted texts */
+.text-muted {
+  color: #F3F8FF !important;
+  opacity: 0.85;
+}
+
 .text-accent-pink {
   color: #FF007A !important;
 }
+
 .text-secondary-purple {
   color: #7928CA !important;
 }
