@@ -3,45 +3,44 @@
 @tailwind utilities;
 
 :root {
-  --color-dominant: #7E30E1;
-  --color-secondary: #172554;
-  --color-accent: #FFFFFF;
-  --color-muted: #808080;
+  --color-dominant: #49108B;
+  --color-secondary: #7E30E1;
+  --color-accent: #808080;
+  --color-extra: #F3F8FF;
 }
 
 body {
-  background-color: #7E30E1;
-  color: #FFFFFF;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--color-dominant);
+  color: var(--color-extra);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  direction: rtl;
 }
 
-/* Glassmorphism & Custom Scrollbar */
-.glass-panel {
-  background-color: rgba(23, 37, 84, 0.85);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(128, 128, 128, 0.35);
+/* Custom animations & glassmorphism */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.glass-card {
-  background: linear-gradient(135deg, rgba(108, 59, 197, 0.45) 0%, rgba(23, 37, 84, 0.75) 100%);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out forwards;
 }
 
+/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #7E30E1;
+  background: #49108B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #808080;
-  border-radius: 4px;
+  background: #7E30E1;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #FFFFFF;
+  background: #808080;
 }
