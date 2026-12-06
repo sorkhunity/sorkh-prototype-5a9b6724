@@ -28,13 +28,17 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ currentCourse }) => 
     checklist: [],
     summary: "خلاصه درس"
   };
+  
+  // Ensure activeLesson.checklist is always an array
+  const activeChecklist = activeLesson.checklist || [];
 
   const toggleChecklist = (checkId: string) => {
     setLessons(prev => prev.map(l => {
       if (l.id === activeLesson.id) {
+        const currentList = l.checklist || [];
         return {
           ...l,
-          checklist: l.checklist.map(item => item.id === checkId ? { ...item, done: !item.done } : item)
+          checklist: currentList.map(item => item.id === checkId ? { ...item, done: !item.done } : item)
         };
       }
       return l;
@@ -69,7 +73,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ currentCourse }) => 
           <div className="bg-[#7928CA]/20 border border-[#7928CA]/40 px-4 py-2 rounded-2xl text-xs text-white">
             <span>پیشرفت درس‌ها: </span>
             <span className="text-[#FF007A] font-bold">
-              {lessons.filter(l => l.checklist.every(c => c.done)).length} / {lessons.length} تکمیل‌شده
+              {lessons.filter(l => (l.checklist || []).length > 0 && (l.checklist || []).every(c => c.done)).length} / {lessons.length} تکمیل‌شده
             </span>
           </div>
         </div>
@@ -115,7 +119,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ currentCourse }) => 
             </div>
 
             <div className="space-y-3">
-              {activeLesson.checklist.map((item) => (
+              {activeChecklist.map((item) => (
                 <div 
                   key={item.id}
                   onClick={() => toggleChecklist(item.id)}
@@ -173,7 +177,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ currentCourse }) => 
                       <div className="text-[11px] text-[#7928CA]/70">{lesson.duration}</div>
                     </div>
                   </div>
-                  {lesson.checklist.every(c => c.done) ? (
+                  {((lesson.checklist || []).length > 0 && (lesson.checklist || []).every(c => c.done)) ? (
                     <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
                   ) : (
                     <Circle className="w-5 h-5 text-[#7928CA]/40 shrink-0" />

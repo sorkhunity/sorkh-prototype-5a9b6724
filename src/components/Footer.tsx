@@ -1,6 +1,6 @@
 import React from "react";
 import { Sparkles, Heart, ShieldCheck, Zap, Terminal } from "lucide-react";
-import { brandTokens, initialUser } from "../data/mockData";
+import { initialUser } from "../data/mockData";
 
 export const Footer: React.FC<{ setActiveTab: (tab: string) => void }> = ({ setActiveTab }) => {
   return (
