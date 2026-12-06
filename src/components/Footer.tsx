@@ -16,7 +16,7 @@ export const Footer: React.FC<{ setActiveTab: (tab: string) => void }> = ({ setA
             </div>
             <span className="font-black text-xl text-white tracking-wide">باروین آکادمی</span>
           </div>
-          <p className="text-sm leading-relaxed text-[#7928CA]/80">
+          <p className="text-sm leading-relaxed text-[#F3F8FF]">
             پلتفرم پیشروی آموزش برنامه‌نویسی با هوش مصنوعی (Vibe Coding)؛ ساخت کامل محصولات بدون نوشتن سینتکس‌های پیچیده برای دانشجویان و خالقان نوآور.
           </p>
           <div className="flex items-center gap-2 text-xs text-[#120B2E] bg-[#FF007A]/10 px-3 py-1.5 rounded-lg border border-[#FF007A]/30 w-fit">
