@@ -39,9 +39,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#F3F8FF] text-[#49108B] flex flex-col font-sans selection:bg-[#FFFFFF] selection:text-[#F3F8FF]" dir="rtl">
+    <div className="min-h-dvh bg-[#49108B] text-[#F3F8FF] flex flex-col font-sans selection:bg-[#7E30E1] selection:text-[#F3F8FF]" dir="rtl">
       {/* Top Header */}
-      <header className="sticky top-0 z-50 bg-[#F3F8FF]/95 backdrop-blur-xl border-b border-[#808080]/30 px-3 sm:px-6 lg:px-8 py-3 transition-all shadow-xl">
+      <header className="sticky top-0 z-50 bg-[#49108B]/95 backdrop-blur-xl border-b border-[#7E30E1]/50 px-3 sm:px-6 lg:px-8 py-3 transition-all shadow-xl">
         <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-12 items-center gap-4">
           {/* Logo & Brand (Cols 1-2 on mobile, 3 on desktop) */}
           <div className="col-span-1 lg:col-span-3 flex items-center">
