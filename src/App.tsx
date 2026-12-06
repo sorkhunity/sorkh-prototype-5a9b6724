@@ -239,8 +239,8 @@ export default function App() {
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {activeTab === "home" && <HomeHero setActiveTab={changeTab} />}
-        {activeTab === "dashboard" && <Dashboard setActiveTab={changeTab} />}
-        {activeTab === "catalog" && <CourseCatalog setActiveTab={changeTab} />}
+        {activeTab === "dashboard" && <Dashboard setActiveTab={changeTab} onSelectCourse={(courseId) => changeTab("player")} />}
+        {activeTab === "catalog" && <CourseCatalog setActiveTab={changeTab} onSelectCourse={(courseId) => changeTab("player")} />}
         {activeTab === "player" && <LessonPlayer setActiveTab={changeTab} />}
         {activeTab === "sandbox" && <CloudSandbox setActiveTab={changeTab} />}
         {activeTab === "pricing" && <PricingPage setActiveTab={changeTab} />}
