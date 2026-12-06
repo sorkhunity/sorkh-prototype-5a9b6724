@@ -10,8 +10,9 @@
 
 body {
   background-color: var(--color-bg);
-  color: #FF007A;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;\n  direction: rtl;
+  color: #F3F8FF;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  direction: rtl;
   text-align: right;
   min-height: 100vh;
 }
