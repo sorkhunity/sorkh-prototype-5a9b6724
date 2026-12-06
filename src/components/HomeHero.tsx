@@ -16,7 +16,7 @@ export const HomeHero: React.FC<{ setActiveTab: (tab: string) => void }> = ({ se
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#808080]/30 border border-[#808080]/60 text-white text-xs sm:text-sm font-medium shadow-lg backdrop-blur-md">
               <Sparkles className="w-4 h-4 text-[#FFFFFF] animate-spin" style={{ animationDuration: "6s" }} />
               <span>انقلاب Vibe Coding؛ ساخت اپلیکیشن بدون درگیری با سینتکس</span>
-              <span className="bg-[#FFFFFF] text-[#172554] text-[10px] px-2 py-0.5 rounded-full font-bold">جدید</span>
+              <span className="bg-[#FFFFFF] text-[#49108B] text-[10px] px-2 py-0.5 rounded-full font-bold">جدید</span>
             </div>
 
             <h1 className="text-4xl sm:text-6xl font-black text-white leading-[1.2] tracking-tight">
@@ -33,7 +33,7 @@ export const HomeHero: React.FC<{ setActiveTab: (tab: string) => void }> = ({ se
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
               <button
                 onClick={() => setActiveTab("catalog")}
-                className="px-8 py-4 rounded-2xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#172554] font-bold text-lg shadow-xl shadow-[#FFFFFF]/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3 cursor-pointer group"
+                className="px-8 py-4 rounded-2xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#49108B] font-bold text-lg shadow-xl shadow-[#FFFFFF]/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3 cursor-pointer group"
               >
                 <span>شروع یادگیری رایگان</span>
                 <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
@@ -69,18 +69,18 @@ export const HomeHero: React.FC<{ setActiveTab: (tab: string) => void }> = ({ se
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               <div className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-[#FFFFFF] to-[#808080] opacity-50 blur-xl"></div>
-              <div className="relative rounded-3xl bg-[#172554] border border-[#808080]/50 overflow-hidden shadow-2xl">
+              <div className="relative rounded-3xl bg-[#49108B] border border-[#808080]/50 overflow-hidden shadow-2xl">
                 <div className="relative h-72 sm:h-80 w-full overflow-hidden">
                   <img
                     src="/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg"
                     alt="باروین آکادمی - Vibe Coding"
                     className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#172554] via-transparent to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#49108B] via-transparent to-transparent"></div>
                   
                   {/* Floating persona badge */}
-                  <div className="absolute top-4 right-4 bg-[#172554]/90 backdrop-blur-md px-4 py-2 rounded-xl border border-[#808080]/50 shadow-lg flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#FFFFFF] flex items-center justify-center font-bold text-[#172554] text-sm">
+                  <div className="absolute top-4 right-4 bg-[#49108B]/90 backdrop-blur-md px-4 py-2 rounded-xl border border-[#808080]/50 shadow-lg flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-[#FFFFFF] flex items-center justify-center font-bold text-[#49108B] text-sm">
                       آریا
                     </div>
                     <div>
@@ -95,7 +95,7 @@ export const HomeHero: React.FC<{ setActiveTab: (tab: string) => void }> = ({ se
 
                 <div className="p-6 space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#808080]/40 text-[#172554] border border-[#808080]/60">
+                    <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#808080]/40 text-[#49108B] border border-[#808080]/60">
                       پروژه فعال: پنل هوش مصنوعی
                     </span>
                     <span className="text-xs text-[#FFFFFF] font-bold">استاد: هوش مصنوعی باروین</span>
@@ -160,11 +160,11 @@ export const HomeHero: React.FC<{ setActiveTab: (tab: string) => void }> = ({ se
                   alt={course.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#172554] via-transparent to-transparent"></div>
-                <span className="absolute top-4 right-4 bg-[#172554]/80 backdrop-blur-md text-white text-xs px-3 py-1 rounded-full border border-[#808080]/50 font-medium">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#49108B] via-transparent to-transparent"></div>
+                <span className="absolute top-4 right-4 bg-[#49108B]/80 backdrop-blur-md text-white text-xs px-3 py-1 rounded-full border border-[#808080]/50 font-medium">
                   {course.category}
                 </span>
-                <span className="absolute top-4 left-4 bg-[#FFFFFF] text-[#172554] text-xs px-3 py-1 rounded-full font-bold shadow-md">
+                <span className="absolute top-4 left-4 bg-[#FFFFFF] text-[#49108B] text-xs px-3 py-1 rounded-full font-bold shadow-md">
                   {course.level}
                 </span>
               </div>
@@ -201,12 +201,12 @@ export const HomeHero: React.FC<{ setActiveTab: (tab: string) => void }> = ({ se
 
       {/* Why Vibe Coding & Arya's Story */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="bg-gradient-to-br from-[#808080]/20 via-[#172554] to-[#FFFFFF]/15 border border-[#808080]/50 rounded-3xl p-8 sm:p-12 relative overflow-hidden shadow-2xl">
+        <div className="bg-gradient-to-br from-[#808080]/20 via-[#49108B] to-[#FFFFFF]/15 border border-[#808080]/50 rounded-3xl p-8 sm:p-12 relative overflow-hidden shadow-2xl">
           <div className="absolute -left-20 -bottom-20 w-80 h-80 bg-[#FFFFFF]/10 rounded-full filter blur-[80px]"></div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFFFF]/20 text-[#172554] text-xs font-bold border border-[#FFFFFF]/40">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFFFF]/20 text-[#49108B] text-xs font-bold border border-[#FFFFFF]/40">
                 <MapPin className="w-4 h-4" />
                 <span>داستان موفقیت آریا (دانشجوی اصفهان)</span>
               </div>
@@ -254,7 +254,7 @@ export const HomeHero: React.FC<{ setActiveTab: (tab: string) => void }> = ({ se
               <div className="pt-4">
                 <button
                   onClick={() => setActiveTab("dashboard")}
-                  className="px-6 py-3.5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#172554] font-bold text-sm transition-all shadow-lg shadow-[#FFFFFF]/30 flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3.5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#49108B] font-bold text-sm transition-all shadow-lg shadow-[#FFFFFF]/30 flex items-center gap-2 cursor-pointer"
                 >
                   <span>مشاهده داشبورد و پیشرفت آریا</span>
                   <ArrowLeft className="w-4 h-4" />
@@ -262,7 +262,7 @@ export const HomeHero: React.FC<{ setActiveTab: (tab: string) => void }> = ({ se
               </div>
             </div>
 
-            <div className="bg-[#172554]/90 border border-[#808080]/50 rounded-2xl p-6 space-y-6 shadow-2xl">
+            <div className="bg-[#49108B]/90 border border-[#808080]/50 rounded-2xl p-6 space-y-6 shadow-2xl">
               <div className="flex items-center justify-between pb-4 border-b border-[#808080]/30">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#808080] to-[#FFFFFF] flex items-center justify-center text-white font-black text-lg">
@@ -286,7 +286,7 @@ export const HomeHero: React.FC<{ setActiveTab: (tab: string) => void }> = ({ se
                     <span className="text-[#808080]">پیشرفت فعلی:</span>
                     <span className="text-[#FFFFFF] font-black">۴۵٪</span>
                   </div>
-                  <div className="w-full h-2 bg-[#172554] rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-[#49108B] rounded-full overflow-hidden">
                     <div className="h-full bg-[#FFFFFF] rounded-full" style={{ width: "45%" }}></div>
                   </div>
                 </div>

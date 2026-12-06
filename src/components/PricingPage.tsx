@@ -34,7 +34,7 @@ export const PricingPage: React.FC<{ setActiveTab: (tab: string) => void }> = ({
     <div className="space-y-12 animate-fadeIn pb-16">
       {/* Hero Section */}
       <div className="text-center max-w-3xl mx-auto space-y-4 pt-6">
-        <div className="inline-flex items-center gap-2 bg-[#FFFFFF]/10 border border-[#FFFFFF]/30 text-[#172554] px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">
+        <div className="inline-flex items-center gap-2 bg-[#FFFFFF]/10 border border-[#FFFFFF]/30 text-[#49108B] px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">
           <Sparkles className="w-4 h-4" />
           <span>سرمایه‌گذاری روی آینده حرفه‌ای در دنیای Vibe Coding</span>
         </div>
@@ -62,7 +62,7 @@ export const PricingPage: React.FC<{ setActiveTab: (tab: string) => void }> = ({
           </button>
           <span className={`text-xs font-bold flex items-center gap-1.5 ${billingCycle === "yearly" ? "text-white" : "text-[#808080]"}`}>
             <span>سالانه</span>
-            <span className="bg-[#FFFFFF]/20 text-[#172554] border border-[#FFFFFF]/40 text-[10px] px-2 py-0.5 rounded-full font-black">
+            <span className="bg-[#FFFFFF]/20 text-[#49108B] border border-[#FFFFFF]/40 text-[10px] px-2 py-0.5 rounded-full font-black">
               ۲۰٪ تخفیف ویژه
             </span>
           </span>
@@ -78,12 +78,12 @@ export const PricingPage: React.FC<{ setActiveTab: (tab: string) => void }> = ({
           return (
             <div
               key={plan.id}
-              className={`relative bg-[#172554] rounded-3xl p-8 border flex flex-col justify-between shadow-2xl transition-all hover:scale-[1.02] ${
+              className={`relative bg-[#49108B] rounded-3xl p-8 border flex flex-col justify-between shadow-2xl transition-all hover:scale-[1.02] ${
                 plan.popular ? "border-[#FFFFFF] ring-2 ring-[#FFFFFF]/30 shadow-[#FFFFFF]/10" : "border-[#808080]/40"
               }`}
             >
               {plan.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#FFFFFF] text-[#172554] text-xs font-black px-4 py-1.5 rounded-full shadow-lg flex items-center gap-1.5">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#FFFFFF] text-[#49108B] text-xs font-black px-4 py-1.5 rounded-full shadow-lg flex items-center gap-1.5">
                   <Zap className="w-3.5 h-3.5 fill-white" />
                   <span>انتخاب محبوب آریا و دانشجویان برتر</span>
                 </div>
@@ -95,7 +95,7 @@ export const PricingPage: React.FC<{ setActiveTab: (tab: string) => void }> = ({
                   <p className="text-xs text-[#808080]/80">مناسب برای توسعه سریع محصولات و ارتقای رزومه</p>
                 </div>
 
-                <div className="bg-[#172554] border border-[#808080]/30 p-4 rounded-2xl">
+                <div className="bg-[#49108B] border border-[#808080]/30 p-4 rounded-2xl">
                   <div className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                     {formattedPrice}
                   </div>
@@ -122,7 +122,7 @@ export const PricingPage: React.FC<{ setActiveTab: (tab: string) => void }> = ({
                   onClick={() => handleOpenCheckout(plan)}
                   className={`w-full py-4 rounded-2xl font-black text-sm shadow-xl transition-all flex items-center justify-center gap-2 ${
                     plan.popular
-                      ? "bg-[#FFFFFF] hover:bg-[#FFFFFF]/80 text-[#172554]"
+                      ? "bg-[#FFFFFF] hover:bg-[#FFFFFF]/80 text-[#49108B]"
                       : "bg-[#808080] hover:bg-[#808080]/80 text-white"
                   }`}
                 >
@@ -136,7 +136,7 @@ export const PricingPage: React.FC<{ setActiveTab: (tab: string) => void }> = ({
       </div>
 
       {/* Trust & Guarantee Banner */}
-      <div className="max-w-4xl mx-auto bg-[#172554] border border-[#808080]/40 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+      <div className="max-w-4xl mx-auto bg-[#49108B] border border-[#808080]/40 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-2xl bg-[#808080]/20 border border-[#808080]/40 flex items-center justify-center shrink-0">
             <Shield className="w-7 h-7 text-[#FFFFFF]" />
@@ -157,16 +157,16 @@ export const PricingPage: React.FC<{ setActiveTab: (tab: string) => void }> = ({
       {/* Checkout Modal */}
       {selectedPlan && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-[#172554] border border-[#808080]/60 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl relative">
+          <div className="bg-[#49108B] border border-[#808080]/60 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl relative">
             <button
               onClick={() => setSelectedPlan(null)}
-              className="absolute top-6 left-6 text-[#172554] hover:text-white p-1 rounded-full bg-[#808080]/20 hover:bg-[#808080]/40 transition-all"
+              className="absolute top-6 left-6 text-[#49108B] hover:text-white p-1 rounded-full bg-[#808080]/20 hover:bg-[#808080]/40 transition-all"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 bg-[#FFFFFF]/10 border border-[#FFFFFF]/30 text-[#172554] px-3 py-1 rounded-full text-xs font-bold">
+              <div className="inline-flex items-center gap-2 bg-[#FFFFFF]/10 border border-[#FFFFFF]/30 text-[#49108B] px-3 py-1 rounded-full text-xs font-bold">
                 <CreditCard className="w-3.5 h-3.5" />
                 <span>درگاه پرداخت امن شاپرک (شبیه‌سازی شده)</span>
               </div>
@@ -177,7 +177,7 @@ export const PricingPage: React.FC<{ setActiveTab: (tab: string) => void }> = ({
             </div>
 
             {/* User Info confirmation */}
-            <div className="bg-[#172554] border border-[#808080]/40 p-4 rounded-2xl space-y-2 text-xs">
+            <div className="bg-[#49108B] border border-[#808080]/40 p-4 rounded-2xl space-y-2 text-xs">
               <div className="flex justify-between">
                 <span className="text-[#808080]">خریدار:</span>
                 <span className="text-white font-bold">{initialUser.name} ({initialUser.city})</span>

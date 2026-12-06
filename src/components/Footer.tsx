@@ -4,13 +4,13 @@ import { initialUser } from "../data/mockData";
 
 export const Footer: React.FC<{ setActiveTab: (tab: string) => void }> = ({ setActiveTab }) => {
   return (
-    <footer className="bg-[#172554] border-t border-[#808080]/30 text-[#FFFFFF] py-12 px-4 sm:px-6 lg:px-8">
+    <footer className="bg-[#49108B] border-t border-[#808080]/30 text-[#FFFFFF] py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
         {/* Col 1 */}
         <div className="space-y-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#808080] to-[#FFFFFF] p-0.5">
-              <div className="w-full h-full bg-[#172554] rounded-[10px] flex items-center justify-center">
+              <div className="w-full h-full bg-[#49108B] rounded-[10px] flex items-center justify-center">
                 <Sparkles className="w-5 h-5 text-[#FFFFFF]" />
               </div>
             </div>
@@ -19,7 +19,7 @@ export const Footer: React.FC<{ setActiveTab: (tab: string) => void }> = ({ setA
           <p className="text-sm leading-relaxed text-[#808080]/80">
             پلتفرم پیشروی آموزش برنامه‌نویسی با هوش مصنوعی (Vibe Coding)؛ ساخت کامل محصولات بدون نوشتن سینتکس‌های پیچیده برای دانشجویان و خالقان نوآور.
           </p>
-          <div className="flex items-center gap-2 text-xs text-[#172554] bg-[#FFFFFF]/10 px-3 py-1.5 rounded-lg border border-[#FFFFFF]/30 w-fit">
+          <div className="flex items-center gap-2 text-xs text-[#49108B] bg-[#FFFFFF]/10 px-3 py-1.5 rounded-lg border border-[#FFFFFF]/30 w-fit">
             <Terminal className="w-4 h-4" />
             <span>طراحی‌شده ویژه خالقانی مثل آریا در اصفهان</span>
           </div>

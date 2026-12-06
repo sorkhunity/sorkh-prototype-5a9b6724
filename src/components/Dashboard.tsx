@@ -17,25 +17,25 @@ export const Dashboard: React.FC<DashboardProps> = ({ setActiveTab, onSelectCour
   return (
     <div className="space-y-8 animate-fadeIn pb-16">
       {/* Welcome Banner */}
-      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#808080]/40 via-[#172554] to-[#FFFFFF]/20 border border-[#808080]/50 p-6 sm:p-10 shadow-2xl">
+      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#808080]/40 via-[#49108B] to-[#FFFFFF]/20 border border-[#808080]/50 p-6 sm:p-10 shadow-2xl">
         <div className="absolute top-0 left-0 w-96 h-96 bg-[#808080]/20 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
             <div className="relative">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-[#FFFFFF] shadow-xl bg-[#172554]">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-[#FFFFFF] shadow-xl bg-[#49108B]">
                 <img 
                   src={user.avatar} 
                   alt={user.name} 
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="absolute -bottom-2 -right-2 bg-[#FFFFFF] text-[#172554] p-1 rounded-full text-xs shadow-lg flex items-center justify-center">
+              <div className="absolute -bottom-2 -right-2 bg-[#FFFFFF] text-[#49108B] p-1 rounded-full text-xs shadow-lg flex items-center justify-center">
                 <Sparkles className="w-4 h-4" />
               </div>
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="bg-[#808080]/50 text-[#172554] text-xs font-bold px-3 py-1 rounded-full border border-[#808080]">
+                <span className="bg-[#808080]/50 text-[#49108B] text-xs font-bold px-3 py-1 rounded-full border border-[#808080]">
                   {user.role}
                 </span>
                 <span className="text-xs text-[#808080] flex items-center gap-1">
@@ -55,7 +55,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ setActiveTab, onSelectCour
           <div className="flex flex-wrap items-center gap-3">
             <button 
               onClick={() => { onSelectCourse?.(activeCourse); setActiveTab?.("player"); }}
-              className="bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#172554] font-bold px-6 py-3 rounded-xl shadow-lg shadow-[#FFFFFF]/30 flex items-center gap-2 transition-all hover:scale-105"
+              className="bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#49108B] font-bold px-6 py-3 rounded-xl shadow-lg shadow-[#FFFFFF]/30 flex items-center gap-2 transition-all hover:scale-105"
             >
               <PlayCircle className="w-5 h-5" />
               <span>ادامه یادگیری (درس فعلی)</span>
@@ -73,7 +73,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ setActiveTab, onSelectCour
 
       {/* Stats Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-        <div className="bg-[#172554]/80 backdrop-blur border border-[#808080]/30 rounded-2xl p-5 shadow-lg">
+        <div className="bg-[#49108B]/80 backdrop-blur border border-[#808080]/30 rounded-2xl p-5 shadow-lg">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs text-[#808080]">استریکس یادگیری</span>
             <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
@@ -86,7 +86,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ setActiveTab, onSelectCour
           </p>
         </div>
 
-        <div className="bg-[#172554]/80 backdrop-blur border border-[#808080]/30 rounded-2xl p-5 shadow-lg">
+        <div className="bg-[#49108B]/80 backdrop-blur border border-[#808080]/30 rounded-2xl p-5 shadow-lg">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs text-[#808080]">دوره‌های تکمیل‌شده</span>
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
@@ -99,10 +99,10 @@ export const Dashboard: React.FC<DashboardProps> = ({ setActiveTab, onSelectCour
           </p>
         </div>
 
-        <div className="bg-[#172554]/80 backdrop-blur border border-[#808080]/30 rounded-2xl p-5 shadow-lg">
+        <div className="bg-[#49108B]/80 backdrop-blur border border-[#808080]/30 rounded-2xl p-5 shadow-lg">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs text-[#808080]">امتیاز تجربه (XP)</span>
-            <div className="w-10 h-10 rounded-xl bg-[#FFFFFF]/10 border border-[#FFFFFF]/30 flex items-center justify-center text-[#172554]">
+            <div className="w-10 h-10 rounded-xl bg-[#FFFFFF]/10 border border-[#FFFFFF]/30 flex items-center justify-center text-[#49108B]">
               <Award className="w-5 h-5" />
             </div>
           </div>
@@ -112,7 +112,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ setActiveTab, onSelectCour
           </p>
         </div>
 
-        <div className="bg-[#172554]/80 backdrop-blur border border-[#808080]/30 rounded-2xl p-5 shadow-lg">
+        <div className="bg-[#49108B]/80 backdrop-blur border border-[#808080]/30 rounded-2xl p-5 shadow-lg">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs text-[#808080]">وضعیت اشتراک</span>
             <div className="w-10 h-10 rounded-xl bg-[#808080]/30 border border-[#808080]/50 flex items-center justify-center text-white">
@@ -129,10 +129,10 @@ export const Dashboard: React.FC<DashboardProps> = ({ setActiveTab, onSelectCour
       {/* Main Content Layout: Active Course & Getting Started Checklist */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Enrolled Active Course Card (2 cols) */}
-        <div className="lg:col-span-2 bg-[#172554] border border-[#808080]/40 rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between">
+        <div className="lg:col-span-2 bg-[#49108B] border border-[#808080]/40 rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
-              <span className="bg-[#FFFFFF]/10 text-[#172554] text-xs font-bold px-3 py-1 rounded-full border border-[#FFFFFF]/30">
+              <span className="bg-[#FFFFFF]/10 text-[#49108B] text-xs font-bold px-3 py-1 rounded-full border border-[#FFFFFF]/30">
                 دوره در حال یادگیری
               </span>
               <span className="text-xs text-[#808080] font-medium">پیشرفت کلی: ۴۵٪</span>
@@ -145,7 +145,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ setActiveTab, onSelectCour
                   alt={activeCourse.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#172554] via-transparent to-transparent opacity-80"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#49108B] via-transparent to-transparent opacity-80"></div>
               </div>
               <div className="space-y-2 flex-1">
                 <h3 className="text-xl font-bold text-white hover:text-[#FFFFFF] transition-colors cursor-pointer" onClick={() => { onSelectCourse?.(activeCourse); setActiveTab?.("player"); }}>
@@ -189,7 +189,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ setActiveTab, onSelectCour
         </div>
 
         {/* Getting Started Checklist & Streak Action */}
-        <div className="bg-[#172554] border border-[#808080]/40 rounded-3xl p-6 shadow-xl flex flex-col justify-between">
+        <div className="bg-[#49108B] border border-[#808080]/40 rounded-3xl p-6 shadow-xl flex flex-col justify-between">
           <div>
             <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
               <Target className="w-5 h-5 text-[#FFFFFF]" />
@@ -217,7 +217,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ setActiveTab, onSelectCour
               </div>
 
               <div className="flex items-start gap-3 bg-[#FFFFFF]/10 p-3 rounded-xl border border-[#FFFFFF]/40">
-                <div className="w-5 h-5 rounded-full bg-[#FFFFFF] text-[#172554] flex items-center justify-center text-xs mt-0.5 font-bold flex-shrink-0">3</div>
+                <div className="w-5 h-5 rounded-full bg-[#FFFFFF] text-[#49108B] flex items-center justify-center text-xs mt-0.5 font-bold flex-shrink-0">3</div>
                 <div>
                   <div className="text-sm font-bold text-white">اتصال دیتابیس ابری در سندباکس</div>
                   <div className="text-xs text-[#FFFFFF]">در حال انجام توسط آریا</div>
