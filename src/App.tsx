@@ -1,4 +1,3 @@
-import OrganizationServices from "./components/OrganizationServices";
 import React, { useState, useEffect } from "react";
 import { Sparkles, BookOpen, LayoutDashboard, Terminal, CreditCard, PlayCircle, Shield, Menu, X, Flame, Trophy, MapPin, CheckCircle, Search, ArrowRight, Zap } from "lucide-react";
 import { initialUser, coursesData, lessonsData, pricingPlans } from "./data/mockData";
@@ -237,8 +236,7 @@ export default function App() {
             </button>
           </div>
         )}
-      <OrganizationServices business={"پلتفرم آموزش برنامه‌نویسی به سبک وایب کد"} />
-</header>
+      </header>
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
