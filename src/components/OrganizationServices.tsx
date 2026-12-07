@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { createPortal } from "react-dom";
 import { ArrowRight, Building2, ExternalLink, Search, X } from "lucide-react";
 import { ORGANIZATION_CATEGORIES, organizationActionSuggestions, type OrganizationCategory } from "../data/organizations";
+import { OrganizationRequestForm, OrganizationRequestNotifications } from "./OrganizationRequestPanel";
 
 type Props = { business?: string; className?: string };
 const general = ORGANIZATION_CATEGORIES.find((item) => item.id === "general")!;
@@ -44,6 +45,7 @@ export default function OrganizationServices({ business = "", className = "" }: 
     <button type="button" onClick={() => setOpen(true)} className={"inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-current/20 px-3 py-2 text-sm font-medium transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 " + className}>
       <Building2 className="size-4" aria-hidden="true" />خدمات سازمان‌ها
     </button>
+    <OrganizationRequestNotifications />
     {open && createPortal(<dialog ref={dialog} aria-label="خدمات سازمان‌ها" onCancel={(event) => { event.preventDefault(); close(); }} className="organization-services-dialog fixed inset-0 m-auto flex h-[min(84dvh,780px)] w-[min(940px,calc(100%-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-background p-0 text-foreground shadow-2xl backdrop:bg-foreground/50" style={{ backgroundColor: "#ffffff", color: "#172033", "--background": "#ffffff", "--foreground": "#172033", "--card": "#ffffff", "--card-foreground": "#172033", "--muted-foreground": "#526075", "--primary": "#6d28d9", "--primary-foreground": "#ffffff", "--border": "#d8dee9", "--input": "#cbd5e1", "--secondary": "#eef2f7" } as CSSProperties}>
       <style>{".organization-services-dialog :is(h1,h2,h3,h4,h5,h6,p,span,strong,label,li,a,button,input,select,div){color:var(--foreground)}.organization-services-dialog .text-muted-foreground{color:var(--muted-foreground)}.organization-services-dialog .text-primary{color:var(--primary)}.organization-services-dialog .text-primary-foreground{color:var(--primary-foreground)}"}</style>
       <div className="flex items-start gap-3 border-b border-border p-4 sm:p-5">
@@ -79,6 +81,7 @@ export default function OrganizationServices({ business = "", className = "" }: 
             <h4 className="font-semibold">۱۰ پیشنهاد برای انجام کامل خدمات</h4>
             <ol className="mt-3 space-y-4 list-decimal ps-6">{organizationActionSuggestions(category, selected, business).map((suggestion) => <li key={suggestion.id} className="ps-2 text-sm leading-7"><h5 className="font-semibold">{suggestion.title}</h5><p className="text-muted-foreground">{suggestion.detail}</p></li>)}</ol>
           </section>
+          <OrganizationRequestForm categoryId={category.id} organizationId={selected.id} />
           <div className="mt-6 flex flex-wrap items-center gap-3"><a href={selected.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"><ExternalLink className="size-4" />رفتن به سایت رسمی</a><span className="text-xs text-muted-foreground">برای همکاری، از راه‌های ارتباطی رسمی خود سازمان اقدام کن.</span></div>
         </section>}
         <p className="mt-6 border-t border-border pt-4 text-xs leading-6 text-muted-foreground">این فهرست پیشنهاد فرصت همکاری است و به معنی قرارداد، تأیید یا همکاری فعلی با سازمان‌ها نیست.</p>
