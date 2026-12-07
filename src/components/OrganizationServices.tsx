@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, Building2, ExternalLink, Search, X } from "lucide-react";
-import { ORGANIZATION_CATEGORIES, type OrganizationCategory } from "../data/organizations";
+import { ORGANIZATION_CATEGORIES, organizationActionSuggestions, type OrganizationCategory } from "../data/organizations";
 
 type Props = { business?: string; className?: string };
 const general = ORGANIZATION_CATEGORIES.find((item) => item.id === "general")!;
@@ -75,6 +75,10 @@ export default function OrganizationServices({ business = "", className = "" }: 
           <h3 className="text-xl font-bold">{selected.name}</h3><p className="mt-1 text-sm text-primary">{selected.kind}</p><p className="mt-3 text-sm leading-7 text-muted-foreground">{selected.fit}</p>
           <h4 className="mt-6 font-semibold">خدماتی که می‌توانی پیشنهاد بدهی</h4>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">{category.services.map((service) => <li key={service} className="rounded-xl border border-border bg-card p-4 text-sm leading-6">{service}</li>)}</ul>
+          <section className="mt-6" aria-label="پیشنهادهای انجام خدمات">
+            <h4 className="font-semibold">۱۰ پیشنهاد برای انجام کامل خدمات</h4>
+            <ol className="mt-3 space-y-4 list-decimal ps-6">{organizationActionSuggestions(category, selected, business).map((suggestion) => <li key={suggestion.id} className="ps-2 text-sm leading-7"><h5 className="font-semibold">{suggestion.title}</h5><p className="text-muted-foreground">{suggestion.detail}</p></li>)}</ol>
+          </section>
           <div className="mt-6 flex flex-wrap items-center gap-3"><a href={selected.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"><ExternalLink className="size-4" />رفتن به سایت رسمی</a><span className="text-xs text-muted-foreground">برای همکاری، از راه‌های ارتباطی رسمی خود سازمان اقدام کن.</span></div>
         </section>}
         <p className="mt-6 border-t border-border pt-4 text-xs leading-6 text-muted-foreground">این فهرست پیشنهاد فرصت همکاری است و به معنی قرارداد، تأیید یا همکاری فعلی با سازمان‌ها نیست.</p>

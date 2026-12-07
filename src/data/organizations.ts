@@ -770,3 +770,44 @@ export const ORGANIZATION_CATEGORIES: OrganizationCategory[] = [
     ]
   }
 ];
+export function organizationActionSuggestions(category, organization, business = "") {
+	const provider = business.trim() || category.label;
+	const services = category.services;
+	return [
+		{
+			id: "needs",
+			title: "نیاز و مخاطب را مشخص کن",
+			detail: `برای ${organization.name} (${organization.kind}) مشخص کن ${provider} به کدام واحد یا گروه خدمت می‌دهد؛ ${organization.fit} خروجی: یک نیاز مشخص و معیار موفقیت.`
+		},
+		...services.slice(0, 4).map((service, index) => ({
+			id: `service-${index + 1}`,
+			title: service,
+			detail: `این خدمت را برای ${organization.name} به یک بستهٔ قابل سفارش تبدیل کن: اطلاعات لازم، مسئول انجام، زمان تحویل و نتیجهٔ مورد انتظار را مشخص کن.`
+		})),
+		{
+			id: "request",
+			title: "مسیر ثبت و پیگیری درخواست",
+			detail: `برای درخواست‌های ${organization.name} فرم نیاز، راه تماس، کد پیگیری و وضعیت‌های «ثبت‌شده، بررسی، اجرا، تحویل» تعریف کن؛ هر درخواست مسئول و موعد داشته باشد.`
+		},
+		{
+			id: "proposal",
+			title: "پیشنهاد همکاری و قیمت شفاف",
+			detail: `برای ${organization.name} محدودهٔ خدمات ${provider}، هزینه، زمان‌بندی، تعهد پشتیبانی و معیار پذیرش را بنویس و از مسیر رسمی سازمان تأیید بگیر.`
+		},
+		{
+			id: "access",
+			title: "دسترسی و مجوزهای لازم",
+			detail: `پیش از دریافت اطلاعات ${organization.name}، مجوز همکاری و رضایت لازم را بگیر؛ نقش‌ها، حداقل دسترسی، نگهداری و حذف داده را مشخص کن. اتصال به سامانه‌های سازمان نیازمند مجوز و راه‌اندازی جداگانه است.`
+		},
+		{
+			id: "pilot",
+			title: "اجرای آزمایشی و تحویل مرحله‌ای",
+			detail: `یک خدمت را با یک واحد از ${organization.name} آزمایش کن؛ مسئول، موعد و چک‌لیست تحویل تعیین کن، نتیجه و بازخورد را بگیر و پس از تأیید دامنهٔ اجرا را گسترش بده.`
+		},
+		{
+			id: "improve",
+			title: "پشتیبانی، گزارش و بهبود",
+			detail: `برای ${organization.name} زمان پاسخ‌گویی و مسیر رسیدگی به مشکل تعیین کن؛ زمان انجام، درخواست‌های تکمیل‌شده و رضایت را گزارش بده و بر اساس نتایج، برنامهٔ دورهٔ بعد را اصلاح کن.`
+		}
+	];
+}
