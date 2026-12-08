@@ -72,7 +72,7 @@ export const HomeHero: React.FC<{ setActiveTab: (tab: string) => void }> = ({ se
               <div className="relative rounded-3xl bg-[#120B2E] border border-[#7928CA]/50 overflow-hidden shadow-2xl">
                 <div className="relative h-72 sm:h-80 w-full overflow-hidden">
                   <img
-                    src="/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg"
+                    src="/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg"
                     alt="باروین آکادمی - Vibe Coding"
                     className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
                   />
